@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLB preflight | Synthetic benchmark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f5;color:#173047;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 22px}
+header{border-top:4px solid #125a71;padding-top:14px}
+h1,h2,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.035em}
+h2{font-size:19px}header div{font-size:14px;letter-spacing:.09em;font-weight:700;color:#306379;margin-bottom:8px}
+section{background:white;border:1px solid #cbdbe3;border-radius:10px;padding:18px;min-width:0}
+article{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;border-bottom:1px solid #dbe3e9;padding:9px 5px}
+th{color:#466279;font-size:14px}b{color:#a03921}strong{color:#006847}
+svg{display:block;width:100%;margin:6px auto 15px;max-width:425px}
+code{overflow-wrap:anywhere}footer{font-size:14px;color:#3f586d}
+@media(max-width:850px){article{grid-template-columns:1fr}main{padding:16px 12px}section{padding:12px}td,th{padding:8px 3px;font-size:14px}}
+</style>
+</head>
+<body><main>
+<header><div>CALVERK &nbsp; / &nbsp; AGENT MESH PREFLIGHT</div>
+<h1>A closed mesh can still have a gap.</h1>
+<p>Seven checks on six generated GLB scenes matched their expected results. Four checks raised findings.</p></header>
+<article><section>
+<h2>Body and tab · <b>5 mm gap</b></h2>
+<svg viewBox="0 0 410 235" role="img" aria-labelledby="title desc">
+<title id="title">Side view of the separated body and tab</title>
+<desc id="desc">The facing surfaces are at x equals 1 metre and 1.005 metres. The gap is enlarged for clarity.</desc>
+<rect x="12" y="15" width="200" height="200" fill="#dbeaf0" stroke="#20546a" stroke-width="2"/>
+<path d="M12 15L212 215" stroke="#93b2c0" stroke-dasharray="5 5"/>
+<rect x="304" y="125" width="40" height="40" fill="#dbeaf0" stroke="#20546a" stroke-width="2"/>
+<path d="M304 125L344 165" stroke="#93b2c0"/>
+<path d="M212 98V145M304 98V145M212 108H304" fill="none" stroke="#a03921" stroke-width="2"/>
+<path d="M212 108l10 -5v10z M304 108l-10 -5v10z" fill="#a03921"/>
+<g font-size="20" font-weight="650" fill="#173047" text-anchor="middle">
+<text x="112" y="122">Body</text><text x="325" y="190">Tab</text><text x="258" y="89" fill="#a03921">5 mm</text></g>
+</svg>
+<p>Both parts are closed. The closest faces sit at x = 1.000 m and x = 1.005 m. The sketch enlarges the gap for clarity.</p>
+<p>At the default 12 mm limit, the CLI reports <code>near_gap</code> and exits with code 2. Check the intended clearance before moving the tab.</p>
+</section><section>
+<h2>Benchmark results</h2>
+<table><thead><tr><th>Scene</th><th>Plane limit</th><th>Finding</th><th>Exit</th></tr></thead>
+<tbody>
+<tr><td>Clean</td><td>15 mm</td><td>None</td><td><strong>0</strong></td></tr>
+<tr><td>Open</td><td>15 mm</td><td>4 boundary edges</td><td><b>2</b></td></tr>
+<tr><td>Gap</td><td>15 mm</td><td>1 gap of 5 mm</td><td><b>2</b></td></tr>
+<tr><td>Contact</td><td>15 mm</td><td>4 opposed pairs¹</td><td><strong>0</strong></td></tr>
+<tr><td>Duplicate</td><td>15 mm</td><td>12 exact pairs</td><td><b>2</b></td></tr>
+<tr><td>Offset</td><td>15 mm</td><td>14 parallel pairs</td><td><b>2</b></td></tr>
+<tr><td>Offset</td><td>10 mm</td><td>None</td><td><strong>0</strong></td></tr>
+</tbody></table>
+<p>¹ Opposed single-sided faces count separately and do not block export.</p>
+<p>The offset scene shifts a second material by 10.5 mm along each axis. Changing the plane limit changes the findings without changing the geometry.</p>
+</section></article>
+<footer><p>Reproduce with <code>python -S benchmark.py</code> and compare with <code>docs/benchmark.json</code>. These examples screen static geometry. A clean result cannot establish collision-free placement or full glTF conformance.</p></footer>
+</main></body></html>

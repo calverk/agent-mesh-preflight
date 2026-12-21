@@ -1,0 +1,89 @@
+[
+  {
+    "case": "clean",
+    "plane_mm": 15,
+    "errors": [],
+    "boundary_edges": 0,
+    "gaps_mm": [],
+    "overlaps": 0,
+    "triangles": 12,
+    "exact": 0,
+    "opposed": 0
+  },
+  {
+    "case": "open",
+    "plane_mm": 15,
+    "errors": [
+      "boundary_edges"
+    ],
+    "boundary_edges": 4,
+    "gaps_mm": [],
+    "overlaps": 0,
+    "triangles": 10,
+    "exact": 0,
+    "opposed": 0
+  },
+  {
+    "case": "gap",
+    "plane_mm": 15,
+    "errors": [
+      "near_gap"
+    ],
+    "boundary_edges": 0,
+    "gaps_mm": [
+      5.0
+    ],
+    "overlaps": 0,
+    "triangles": 24,
+    "exact": 0,
+    "opposed": 0
+  },
+  {
+    "case": "contact",
+    "plane_mm": 15,
+    "errors": [],
+    "boundary_edges": 0,
+    "gaps_mm": [],
+    "overlaps": 0,
+    "triangles": 24,
+    "exact": 0,
+    "opposed": 4
+  },
+  {
+    "case": "duplicate",
+    "plane_mm": 15,
+    "errors": [
+      "coplanar"
+    ],
+    "boundary_edges": 0,
+    "gaps_mm": [],
+    "overlaps": 12,
+    "triangles": 24,
+    "exact": 12,
+    "opposed": 0
+  },
+  {
+    "case": "offset",
+    "plane_mm": 15,
+    "errors": [
+      "coplanar"
+    ],
+    "boundary_edges": 0,
+    "gaps_mm": [],
+    "overlaps": 14,
+    "triangles": 24,
+    "exact": 0,
+    "opposed": 0
+  },
+  {
+    "case": "offset",
+    "plane_mm": 10,
+    "errors": [],
+    "boundary_edges": 0,
+    "gaps_mm": [],
+    "overlaps": 0,
+    "triangles": 24,
+    "exact": 0,
+    "opposed": 0
+  }
+]

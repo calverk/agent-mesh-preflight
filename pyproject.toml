@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-mesh-preflight"
+version = "0.2.0"
+description = "Offline GLB topology, near-gap and material overlap checks for export pipelines"
+authors = [{name = "Calverk", email = "contact@calverk.com"}]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+fast = ["numpy>=1.26", "scipy>=1.11"]
+test = ["pytest>=8", "numpy>=1.26", "scipy>=1.11"]
+
+[project.scripts]
+agent-mesh-preflight = "mesh_preflight:main"
+
+[project.urls]
+Homepage = "https://calverk.com"
+Repository = "https://github.com/calverk/agent-mesh-preflight"
+
+[tool.setuptools]
+py-modules = ["mesh_preflight", "mesh_common", "mesh_portable", "mesh_fast", "mesh_bvh", "mesh_assembly"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
