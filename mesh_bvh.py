@@ -282,6 +282,15 @@ def interference(a, b, measurement):
             return code, dict(source_index=side, vertex_states=sorted(states))
         if "unknown" in states:
             return "containment_undetermined", {}
+        # Edge loops can sit on both contact planes, leaving no interior vertex.
+        if touching:
+            for i, triangle in enumerate(src.tris):
+                centroid = tuple(sum(axis) / 3 for axis in zip(*triangle))
+                state = point_state(centroid, dst)
+                if state == "inside":
+                    return "penetration_violation", dict(source_index=side, interior_face=i)
+                if state == "unknown":
+                    return "containment_undetermined", {}
     if same_side:
         return "penetration_violation", dict(coincident_faces=same_side)
     return None, {}
